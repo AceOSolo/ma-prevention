@@ -128,6 +128,19 @@
     });
   }
 
+  /* Adresse avec l'ancre d'un panneau d'onglet (ex. ma-prevention.fr/#profil-comptables, lien d'un e-mailing) :
+     ouvre l'onglet, puis défile jusqu'à son contenu. */
+  function openTabFromHash() {
+    var id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return; }
+    if (!id) return;
+    var tab = document.querySelector('[role="tab"][aria-controls="' + id.replace(/["\\]/g, "") + '"]');
+    if (!tab) return;
+    tab.click();
+    var panel = document.getElementById(tab.getAttribute("aria-controls"));
+    if (panel) panel.scrollIntoView({ block: "start" });
+  }
+
   /* Remises volume : total d'un achat groupé de packs */
   function initVolume() {
     var group = document.querySelector(".js-volume");
@@ -482,6 +495,8 @@
     initBrandPreview();
     document.querySelectorAll(".js-tabs").forEach(initTabs);
     initTabLinks();
+    openTabFromHash();
+    window.addEventListener("hashchange", openTabFromHash);
     initThemeDemo();
     initVolume();
     initSimulator();

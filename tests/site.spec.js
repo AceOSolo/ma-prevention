@@ -547,6 +547,21 @@ test.describe("Pour qui ?", () => {
     }
   });
 
+  test("l'ancre d'un profil dans l'adresse ouvre son onglet (liens des e-mailings)", async ({ page }) => {
+    await page.goto("/#profil-comptables");
+    await expect(page.locator("#tab-comptables")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#profil-comptables")).toBeVisible();
+    await expect(page.locator("#profil-reseaux")).toBeHidden();
+    await waitForScrollEnd(page);
+    await expect(page.locator("#profil-comptables .profile__title")).toBeInViewport();
+
+    await page.evaluate(() => { window.location.hash = "profil-franchiseurs"; });
+    await expect(page.locator("#tab-franchiseurs")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#profil-franchiseurs")).toBeVisible();
+    await waitForScrollEnd(page);
+    await expect(page.locator("#profil-franchiseurs .profile__title")).toBeInViewport();
+  });
+
   test("clavier : flèches, Début et Fin entre les onglets", async ({ page }) => {
     await page.goto("/#pour-qui");
     await page.locator("#tab-reseaux").focus();
